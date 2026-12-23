@@ -1,228 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Merry Christmas, Reemie</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      height: 100%;
-      overflow: hidden;
-      background: radial-gradient(circle at top, #182b49 0%, #090d16 75%);
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    #snow {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      pointer-events: none;
-    }
-
-    .stage {
-      position: relative;
-      z-index: 1;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-    }
-
-    .screen {
-      position: absolute;
-      width: min(100% - 40px, 440px);
-      padding: 36px 26px;
-      border-radius: 24px;
-      background: rgba(15, 23, 42, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      text-align: center;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(18px) scale(0.95);
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
-    }
-
-    .screen.active {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-    }
-
-    .badge {
-      display: inline-block;
-      margin-bottom: 14px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #fda4af;
-      background: rgba(225, 29, 72, 0.16);
-      border: 1px solid rgba(253, 164, 175, 0.25);
-    }
-
-    h1 {
-      font-size: clamp(1.8rem, 7vw, 2.6rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-
-    p {
-      margin-top: 14px;
-      color: #cbd5e1;
-      font-size: 0.98rem;
-      line-height: 1.65;
-    }
-
-    .btn {
-      margin-top: 26px;
-      padding: 13px 26px;
-      border: 0;
-      border-radius: 999px;
-      background: #e11d48;
-      color: #ffffff;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-      will-change: transform;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .btn:hover { transform: scale(1.04); }
-    .btn:active { transform: scale(0.96); }
-
-    .btn.secondary {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas, Reemie!</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0d1b4c;--plum:#3b1d60;--berry:#e63956;--pine:#1f9d6b;--gold:#ffd25e;--snow:#f4f8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(var(--night),var(--plum)) fixed;color:var(--snow);font:500 16px/1.5 Nunito,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:'Mountains of Christmas',cursive}
+h1{font-size:clamp(2.6rem,12vw,5rem);line-height:1.05;padding:28px 12px 4px;text-shadow:0 0 18px var(--berry)}
+h2{font-size:2rem;color:var(--gold);margin-bottom:8px}
+section{max-width:460px;margin:0 auto;padding:26px 14px}
+canvas{display:block;touch-action:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#tree,#game{width:100%;border-radius:20px;background:#08123a;cursor:pointer}
+button{font:800 1rem Nunito,sans-serif;background:var(--berry);color:#fff;border:0;border-radius:99px;padding:12px 22px;margin:10px 4px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold)}
+.gifts{display:flex;justify-content:center;gap:14px}
+.gifts button{font-size:2.6rem;background:var(--pine);border-radius:16px;padding:12px 16px}
+p.msg{min-height:3em;margin-top:8px}
+</style>
 </head>
 <body>
-  <canvas id="snow"></canvas>
+<canvas id="sky"></canvas>
+<h1>Merry Christmas,<br>Reemie!</h1>
+<p>A little winter world made just for you 🎄</p>
 
-  <main class="stage">
-    <!-- Section 1: Intro -->
-    <section id="s1" class="screen active">
-      <span class="badge">For Reemie</span>
-      <h1>Hey Reemie</h1>
-      <p>Made a quick something for Christmas. Tap below to open it.</p>
-      <button id="openBtn" class="btn" type="button">Open Your Card</button>
-    </section>
+<section>
+<h2>Decorate your tree</h2>
+<canvas id="tree" width="400" height="440" aria-label="Tap the tree to add ornaments"></canvas>
+<p class="msg">Tap the tree to hang ornaments ✨</p>
+</section>
 
-    <!-- Section 2: Merry Christmas Pop-Up -->
-    <section id="s2" class="screen">
-      <span class="badge">December 25</span>
-      <h1>Merry Christmas, Reemie</h1>
-      <p>Hope you get a chill break, good food, zero stress, and a solid end to the year.</p>
-      <button id="nextBtn" class="btn" type="button">Next</button>
-    </section>
+<section>
+<h2>Catch the presents</h2>
+<canvas id="game" width="400" height="400"></canvas>
+<button id="start">Start game</button>
+<p class="msg" id="score" aria-live="polite">Drag to move the stocking. Catch 🎁, dodge 🪨 coal!</p>
+</section>
 
-    <!-- Section 3: Final Wish -->
-    <section id="s3" class="screen">
-      <span class="badge">Best Wishes</span>
-      <h1>Here's to 2027</h1>
-      <p>Wishing you the best for the new year ahead — stay awesome, Reemie.</p>
-      <button id="replayBtn" class="btn secondary" type="button">Replay</button>
-    </section>
-  </main>
+<section>
+<h2>Pick a mystery gift</h2>
+<div class="gifts"><button>🎁</button><button>🎁</button><button>🎁</button></div>
+<p class="msg" id="wish" aria-live="polite"></p>
+</section>
 
-  <script>
-    const s1 = document.getElementById("s1");
-    const s2 = document.getElementById("s2");
-    const s3 = document.getElementById("s3");
-    const screens = [s1, s2, s3];
+<section>
+<h2>One last thing</h2>
+<button id="party">Press for Christmas magic 🎅</button>
+<p class="msg">Merry Christmas Reemie, thanks for talking to me everyday ❤️</p>
+</section>
 
-    let boost = 1;
+<script>
+const $=id=>document.getElementById(id), R=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
+const sky=$('sky'),s=sky.getContext('2d'),tree=$('tree'),t=tree.getContext('2d'),game=$('game'),g=game.getContext('2d');
+function size(){sky.width=innerWidth;sky.height=innerHeight}size();addEventListener('resize',size);
 
-    function showScreen(target) {
-      for (const s of screens) s.classList.remove("active");
-      target.classList.add("active");
-    }
+const flakes=Array.from({length:110},()=>({x:R(0,1),y:R(0,1),r:R(1,3.5),v:R(.04,.12),p:R(0,7)}));
+let bits=[],santa=-100;
+$('party').onclick=()=>{santa=-60;for(let i=0;i<180;i++)bits.push({x:innerWidth/2,y:innerHeight*.6,vx:R(-350,350),vy:R(-600,100),c:pick(['#e63956','#ffd25e','#1f9d6b','#fff']),life:R(1,2.5)})};
 
-    document.getElementById("openBtn").addEventListener("click", () => {
-      boost = 3.2;
-      showScreen(s2);
-    });
+const orn=[];
+tree.onpointerdown=e=>{const b=tree.getBoundingClientRect();orn.push({x:(e.clientX-b.left)*400/b.width,y:(e.clientY-b.top)*440/b.height,c:pick(['#e63956','#ffd25e','#5ec8ff','#ff8ad8','#fff'])})};
+function dot(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function drawTree(time){
+  t.clearRect(0,0,400,440);
+  t.fillStyle='#7a4a2b';t.fillRect(178,360,44,50);
+  [[200,50,95,175],[200,120,130,275],[200,200,165,370]].reverse().forEach(([x,top,w,base])=>{t.fillStyle='#1f9d6b';t.beginPath();t.moveTo(x,top);t.lineTo(x+w,base);t.lineTo(x-w,base);t.fill()});
+  for(let i=0;i<24;i++){const y=100+i*11,w=(y-60)*.4;dot(t,200+Math.sin(i*2.4)*w,y,4,Math.sin(time*4+i)>0?'#ffd25e':'#ff8ad8')}
+  orn.forEach(o=>dot(t,o.x,o.y,10,o.c));
+  t.font='52px serif';t.textAlign='center';t.fillText('⭐',200,66);
+}
 
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      boost = 2.0;
-      showScreen(s3);
-    });
+let playing=false,px=200,items=[],score=0,left=30,spawn=0;
+const move=e=>{const b=game.getBoundingClientRect();px=(e.clientX-b.left)*400/b.width};
+game.onpointerdown=game.onpointermove=move;
+$('start').onclick=()=>{playing=true;score=0;left=30;items=[]};
+function drawGame(dt){
+  g.clearRect(0,0,400,400);g.textAlign='center';g.font='40px serif';
+  if(playing){
+    left-=dt;spawn-=dt;
+    if(spawn<=0){items.push({x:R(25,375),y:-20,v:R(130,250),k:Math.random()<.25?'🪨':'🎁'});spawn=.5}
+    items=items.filter(i=>{i.y+=i.v*dt;if(i.y>340&&i.y<385&&Math.abs(i.x-px)<38){score+=i.k==='🎁'?1:-2;return false}return i.y<430});
+    $('score').textContent=`Score: ${score}  |  Time: ${Math.ceil(Math.max(left,0))}s`;
+    if(left<=0){playing=false;items=[];$('score').textContent=`You scored ${score}! ${score>25?'Santa is impressed 🎅':'Try again, Reemie! 🎄'}`}
+  }
+  items.forEach(i=>g.fillText(i.k,i.x,i.y));g.fillText('🧦',px,378);
+}
 
-    document.getElementById("replayBtn").addEventListener("click", () => {
-      boost = 1.5;
-      showScreen(s1);
-    });
+const wishes=['You win unlimited hot chocolate ☕','Santa says you are on the nice list 📜','A giant virtual hug from me 🤗','Coupon: one snack, paid by your friend 🍪','A penguin now believes in you 🐧','Joke: What do snowmen eat? Frosted Flakes ⛄','Your 2027 will sparkle ✨'];
+document.querySelectorAll('.gifts button').forEach(b=>b.onclick=()=>{$('wish').textContent=pick(wishes);b.textContent=pick(['🧸','🍫','🎀','🍭','❄️'])});
 
-    // 60 fps HTML5 Canvas Snow
-    const canvas = document.getElementById("snow");
-    const ctx = canvas.getContext("2d", { alpha: true });
-
-    let width = 0;
-    let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const flakes = Array.from({ length: 120 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: 1 + Math.random() * 2.4,
-      speed: 0.04 + Math.random() * 0.09,
-      drift: (Math.random() - 0.5) * 0.035,
-      alpha: 0.3 + Math.random() * 0.65
-    }));
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-
-    let lastTime = performance.now();
-
-    function frame(now) {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-      boost = Math.max(1, boost - dt * 2.0);
-
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "#ffffff";
-
-      for (const f of flakes) {
-        f.y += f.speed * boost * dt;
-        f.x += (f.drift + Math.sin(now * 0.001 + f.r * 10) * 0.012) * dt;
-
-        if (f.y > 1.03) { f.y = -0.03; f.x = Math.random(); }
-        if (f.x > 1.03) f.x = -0.03;
-        if (f.x < -0.03) f.x = 1.03;
-
-        ctx.globalAlpha = f.alpha;
-        ctx.beginPath();
-        ctx.arc(f.x * width, f.y * height, f.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(frame);
-    }
-
-    requestAnimationFrame(frame);
-  </script>
+let last=performance.now();
+function loop(now){
+  const dt=Math.min((now-last)/1000,.05),time=now/1000;last=now;
+  const W=sky.width,H=sky.height;s.clearRect(0,0,W,H);
+  flakes.forEach(f=>{f.y=(f.y+f.v*dt)%1;dot(s,f.x*W+Math.sin(time+f.p)*18,f.y*H,f.r,'rgba(255,255,255,.8)')});
+  bits=bits.filter(b=>{b.life-=dt;b.vy+=500*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;s.fillStyle=b.c;s.fillRect(b.x,b.y,7,7);return b.life>0});
+  if(santa>-90&&santa<W+200){santa+=220*dt;s.font='38px serif';s.fillText('🦌🦌🛷🎅',santa-120,90+Math.sin(time*5)*15)}
+  drawTree(time);drawGame(dt);
+  requestAnimationFrame(loop);
+}
+santa=-60;requestAnimationFrame(loop);
+</script>
 </body>
 </html>
-
